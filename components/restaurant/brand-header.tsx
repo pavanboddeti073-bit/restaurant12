@@ -1,7 +1,6 @@
 "use client"
 
-import Link from "next/link"
-import { ArrowLeft, MapPin, Phone, ShoppingBag, Sparkles } from "lucide-react"
+import { MapPin, Phone, ShoppingBag, Sparkles } from "lucide-react"
 
 import { RESTAURANT_INFO } from "@/data/restaurant"
 
@@ -63,17 +62,10 @@ export function BrandHeader({ cartCount, cartTotal, onOpenCart }: BrandHeaderPro
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1 text-[#d4af37] md:inline-flex">
+            <span className="inline-flex items-center gap-1 text-[#d4af37]">
               <Sparkles className="size-3" />
               {RESTAURANT_INFO.deliveryPromise}
             </span>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 text-[#f5efe6]/70 transition-colors hover:text-[#d4af37]"
-            >
-              <ArrowLeft className="size-3" />
-              Portfolio
-            </Link>
           </div>
         </div>
       </div>

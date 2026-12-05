@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
 
-import { siteConfig } from "@/data/site"
+import { RESTAURANT_INFO } from "@/data/restaurant"
 import "./globals.css"
 
 const body = Space_Grotesk({
@@ -17,42 +17,40 @@ const code = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
-    template: `%s · ${siteConfig.name}`,
+    default: `${RESTAURANT_INFO.name} — ${RESTAURANT_INFO.tagline}`,
+    template: `%s · ${RESTAURANT_INFO.name}`,
   },
-  description: siteConfig.description,
-  applicationName: `${siteConfig.name} Portfolio`,
-  authors: [{ name: siteConfig.name }],
+  description:
+    "Luxury Indian fine-dining in Jubilee Hills, Hyderabad. Explore our wood-fired starters, 24-hour curries, Hyderabadi dum biryanis, sourdough breads, and order online.",
+  applicationName: RESTAURANT_INFO.name,
   keywords: [
-    "B. Pavan Manikanta",
-    "AI developer",
-    "automation developer",
-    "Python",
-    "n8n",
-    "ChatGPT",
-    "workflow automation",
-    "portfolio",
+    "Zafraan & Ember",
+    "luxury Indian restaurant",
+    "Hyderabad fine dining",
+    "Hyderabadi dum biryani",
+    "digital food menu",
+    "online food ordering",
   ],
   openGraph: {
     type: "website",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
+    title: `${RESTAURANT_INFO.name} — ${RESTAURANT_INFO.tagline}`,
+    description:
+      "Royal Indian gastronomy & wood-fired kitchen. Browse our digital menu and order online.",
+    siteName: RESTAURANT_INFO.name,
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.description,
+    title: `${RESTAURANT_INFO.name} — ${RESTAURANT_INFO.tagline}`,
+    description:
+      "Royal Indian gastronomy & wood-fired kitchen. Browse our digital menu and order online.",
   },
-  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b09",
+  themeColor: "#0a0907",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -60,30 +58,31 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  jobTitle: siteConfig.role,
-  description: siteConfig.description,
-  url: siteConfig.url,
+  "@type": "Restaurant",
+  name: RESTAURANT_INFO.name,
+  description: RESTAURANT_INFO.tagline,
+  servesCuisine: "Indian Fine Dining",
+  telephone: RESTAURANT_INFO.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Plot 45, Road No. 45, Jubilee Hills",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "500033",
+    addressCountry: "IN",
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${code.variable} dark`}>
       <head>
-        {/* The mascot hero hard-codes these two family names in its font stacks. */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800;900&display=swap"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="grain min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen bg-[#0a0907] text-[#f5efe6] antialiased">{children}</body>
     </html>
   )
 }
